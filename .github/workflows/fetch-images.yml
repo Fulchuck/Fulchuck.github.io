@@ -1,0 +1,66 @@
+name: Import site photos
+
+on:
+  push:
+    paths:
+      - ".github/workflows/fetch-images.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download photos
+        env:
+          SRC: https://action-encountered-fan-pays.trycloudflare.com
+          DEST: diamond-custom-designs
+        run: |
+          set -e
+          files="
+          images/stock/banner-aisle.jpg
+          images/stock/banner-backdrop.jpg
+          images/stock/banner-centerpiece.jpg
+          images/stock/banner-garden-arch.jpg
+          images/stock/bg-floral-arch.jpg
+          images/stock/hero-reception.jpg
+          images/work/bride-car-bow.jpg
+          images/work/candle-bouquet.jpg
+          images/work/chocolate-gift-tray.jpg
+          images/work/custom-sweatshirts.jpg
+          images/work/embroidered-cloths-am.jpg
+          images/work/engagement-tray-blue.jpg
+          images/work/engagement-tray-zelal-omar.jpg
+          images/work/engraved-ring-boxes.jpg
+          images/work/gold-coral-tray-set.jpg
+          images/work/gold-tray-set.jpg
+          images/work/groomsman-proposal-box.jpg
+          images/work/henna-set-burgundy.jpg
+          images/work/mirror-arch-sign-esra.jpg
+          images/work/mirror-sign-lubnan-baran.jpg
+          images/work/monogram-coasters.jpg
+          images/work/ribbon-print.jpg
+          images/work/rose-box-welcome.jpg
+          images/work/silk-sign-elanur-levent.jpg
+          images/work/silver-tray-set.jpg
+          images/work/tray-cloth-amina-mehmet.jpg
+          images/work/velvet-mirror-sign-esra.jpg
+          images/work/wooden-engraved-tray.jpg
+          "
+          for f in $files; do
+            mkdir -p "$DEST/$(dirname "$f")"
+            curl -fsSL --retry 3 -o "$DEST/$f" "$SRC/$f"
+            # refuse anything that is not a real JPEG
+            file "$DEST/$f" | grep -q "JPEG image data"
+          done
+          ls -la "$DEST/images/stock" "$DEST/images/work"
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add diamond-custom-designs/images
+          git commit -m "Import Diamond Custom Designs photos" || echo "nothing to commit"
+          git push
