@@ -1,4 +1,4 @@
-name: Import site photos
+name: Import Diamond Custom Designs site
 
 on:
   push:
@@ -14,13 +14,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download photos
+      - name: Download site files
         env:
           SRC: https://action-encountered-fan-pays.trycloudflare.com
           DEST: diamond-custom-designs
         run: |
           set -e
           files="
+          index.html
+          services.html
+          gallery.html
+          reviews.html
+          contact.html
+          favicon.svg
+          css/style.css
+          js/main.js
           images/stock/banner-aisle.jpg
           images/stock/banner-backdrop.jpg
           images/stock/banner-centerpiece.jpg
@@ -53,14 +61,17 @@ jobs:
           for f in $files; do
             mkdir -p "$DEST/$(dirname "$f")"
             curl -fsSL --retry 3 -o "$DEST/$f" "$SRC/$f"
-            # refuse anything that is not a real JPEG
-            file "$DEST/$f" | grep -q "JPEG image data"
+            case "$f" in
+              *.jpg) file "$DEST/$f" | grep -q "JPEG image data" ;;
+              *.html) grep -q "Diamond Custom Designs" "$DEST/$f" ;;
+            esac
           done
-          ls -la "$DEST/images/stock" "$DEST/images/work"
-      - name: Commit photos
+          touch .nojekyll
+          find "$DEST" -type f | sort
+      - name: Commit site
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add diamond-custom-designs/images
-          git commit -m "Import Diamond Custom Designs photos" || echo "nothing to commit"
+          git add .nojekyll diamond-custom-designs
+          git commit -m "Import Diamond Custom Designs site files" || echo "nothing to commit"
           git push
