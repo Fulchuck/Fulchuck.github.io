@@ -1,5 +1,9 @@
 name: Import Diamond Custom Designs site
 
+# Pulls the site from a temporary tunnel to the local build folder
+# (C:\Users\baydi\Desktop\Starnet\Website) and commits it under
+# diamond-custom-designs/. Runs only when this file changes or is run by hand.
+
 on:
   push:
     paths:
@@ -16,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download site files
         env:
-          SRC: https://action-encountered-fan-pays.trycloudflare.com
+          SRC: https://expand-edgar-scenarios-speed.trycloudflare.com
           DEST: diamond-custom-designs
         run: |
           set -e
