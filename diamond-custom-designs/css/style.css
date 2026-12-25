@@ -223,9 +223,11 @@ main { display: block; }
 .hero .divider::before, .hero .divider::after { background: var(--gold-light); }
 .hero-ig {
   display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 2rem;
-  color: rgba(255, 255, 255, 0.9); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.08em;
-  padding: 0.4rem 0;
+  color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; letter-spacing: 0.08em;
+  padding: 0.6rem 0.4rem; min-height: 44px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
 }
+.hero-lead { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
 .hero-ig svg { width: 18px; height: 18px; }
 .hero-ig:hover { color: var(--gold-light); }
 
