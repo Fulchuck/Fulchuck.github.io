@@ -1,2 +1,2 @@
-# baydirfirat04.github.io
-Websites by baydirfirat04. Includes the Diamond Custom Designs site.
+# Fulchuck.github.io
+Websites by Fulchuck. Includes the Diamond Custom Designs site: https://fulchuck.github.io/diamond-custom-designs/
